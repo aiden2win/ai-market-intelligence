@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>ai.aiden.market-intel-sync</string>
+    <key>Comment</key>
+    <string>OpenClaw 뉴스 결과를 AI Market Intelligence로 동기화 (매일 07:45 KST). 08:00 발행은 Vercel Cron이 수행.</string>
+
+    <key>ProgramArguments</key>
+    <array>
+      <string>/bin/zsh</string>
+      <string>-lc</string>
+      <string>cd /Users/maegmini/Projects/ai-market-intelligence &amp;&amp; npm run openclaw:sync &gt;&gt; logs/sync.log 2&gt;&amp;1</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+      <key>Hour</key>
+      <integer>7</integer>
+      <key>Minute</key>
+      <integer>45</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/maegmini/Projects/ai-market-intelligence/logs/sync-launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/maegmini/Projects/ai-market-intelligence/logs/sync-launchd.err.log</string>
+  </dict>
+</plist>

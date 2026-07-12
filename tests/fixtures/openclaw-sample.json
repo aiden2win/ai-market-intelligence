@@ -1,0 +1,339 @@
+{
+ "generatedAt": "2026-07-12T14:23:51.966Z",
+ "automation": {
+  "llmEnabled": false,
+  "llmModel": null,
+  "llmApplied": false,
+  "llmError": null,
+  "mode": "local-agent",
+  "refreshCadence": "Daily at 07:00 KST via local agent runner",
+  "buildCommand": "npm run agent:run && npm run build"
+ },
+ "brief": {
+  "headline": "0개의 Critical 신호와 OpenAI가 오늘의 흐름을 주도",
+  "summary": "오늘 수집본은 34건이며, 이 중 0건이 즉시 확인이 필요한 high-signal 이슈다. 핵심 테마는 OpenAI, Coding, General AI, Anthropic 중심으로 모였다. 특히 OpenAI, Meta, GitHub, Anthropic, Apple 관련 노출이 많았다. 가장 최근 헤드라인은 Apple Is Suing OpenAI Because Hardware Is Still the Moat / Introducing Spark UI v1: An Open-Source React Component Registry with an Agent Skill / How to Build Your Own RAG Knowledge Base Q&A System with DeepSeek.",
+  "topThemes": [
+   "OpenAI",
+   "Coding",
+   "General AI",
+   "Anthropic"
+  ],
+  "mustWatch": [
+   "TechCrunch AI: OpenAI bets on families as ChatGPT goes deeper into households",
+   "The Verge AI: Apple sues OpenAI for allegedly stealing hardware secrets",
+   "TechCrunch AI: Open source AI matters more than ever, according to Hugging Face&#8217;s Clem Delangue",
+   "TechCrunch AI: Elon Musk praises Mythos/Fable, promises not to &#8216;cut off&#8217; Anthropic"
+  ],
+  "editorNote": "OpenAI 관련 뉴스가 가장 많이 잡혔고, 전체 흐름은 Product Update 중심으로 움직였다."
+ },
+ "stats": {
+  "totalStories": 34,
+  "totalSources": 6,
+  "criticalCount": 0,
+  "newsStories": 14,
+  "socialStories": 8
+ },
+ "sources": [
+  {
+   "id": "techcrunch-ai",
+   "label": "TechCrunch AI",
+   "type": "news",
+   "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+   "storyCount": 12
+  },
+  {
+   "id": "the-verge-ai",
+   "label": "The Verge AI",
+   "type": "news",
+   "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+   "storyCount": 10
+  },
+  {
+   "id": "openai-news",
+   "label": "OpenAI News",
+   "type": "official",
+   "url": "https://openai.com/news/rss.xml",
+   "storyCount": 12
+  },
+  {
+   "id": "google-ai-blog",
+   "label": "Google AI Blog",
+   "type": "official",
+   "url": "https://blog.google/technology/ai/rss/",
+   "storyCount": 12
+  },
+  {
+   "id": "hn-ai",
+   "label": "Hacker News AI",
+   "type": "social",
+   "url": "https://hnrss.org/newest?q=AI",
+   "storyCount": 8
+  },
+  {
+   "id": "devto-ai",
+   "label": "DEV Community AI",
+   "type": "social",
+   "url": "https://dev.to/feed/tag/ai",
+   "storyCount": 8
+  }
+ ],
+ "stories": [
+  {
+   "id": "techcrunch-ai-1",
+   "title": "OpenAI bets on families as ChatGPT goes deeper into households",
+   "summary": "ChatGPT is hiring a dedicated product manager to build experiences for families, caregivers, and older adults, according to a job posting.",
+   "url": "https://techcrunch.com/2026/07/11/openai-bets-on-families-as-chatgpt-goes-deeper-into-households/",
+   "publisher": "TechCrunch AI",
+   "sourceType": "news",
+   "sourceUrl": "https://techcrunch.com/category/artificial-intelligence/feed/",
+   "publishedAt": "2026-07-11T14:13:00.000Z",
+   "category": "Model Release",
+   "topics": [
+    "OpenAI"
+   ],
+   "entities": [
+    "OpenAI"
+   ],
+   "importanceScore": 83,
+   "importance": "High",
+   "whyItMatters": "OpenAI 흐름을 보여주는 기사라서 경쟁사 포지셔닝과 로드맵 우선순위를 다시 보게 만든다.",
+   "watchlist": "OpenAI의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  },
+  {
+   "id": "the-verge-ai-3",
+   "title": "Apple sues OpenAI for allegedly stealing hardware secrets",
+   "summary": "Apple has sued OpenAI, alleging that engineers stole Apple secrets to advance the AI startup's hardware plans. In its complaint, Apple says it uncovered \"a pattern of theft of Apple's trade secrets by OpenAI employees who were formerly a...",
+   "url": "https://www.theverge.com/tech/964350/apple-openai-lawsuit-trade-secrets",
+   "publisher": "The Verge AI",
+   "sourceType": "news",
+   "sourceUrl": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+   "publishedAt": "2026-07-10T21:36:51.000Z",
+   "category": "Regulation & Policy",
+   "topics": [
+    "OpenAI",
+    "Policy"
+   ],
+   "entities": [
+    "OpenAI",
+    "Apple"
+   ],
+   "importanceScore": 80,
+   "importance": "High",
+   "whyItMatters": "The Verge AI발 규제 이슈라서 제품 출시 속도보다 법무·리스크 대응 우선순위를 바꿀 수 있다.",
+   "watchlist": "OpenAI의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  },
+  {
+   "id": "techcrunch-ai-4",
+   "title": "Open source AI matters more than ever, according to Hugging Face&#8217;s Clem Delangue",
+   "summary": "Open source AI is booming, according to&#160;Hugging Face&#160;CEO&#160;Clem Delangue. The company has grown into something like a GitHub for AI in recent years, where AI builders can share and download open models and datasets, now used...",
+   "url": "https://techcrunch.com/podcast/open-source-ai-matters-more-than-ever-according-to-hugging-faces-clem-delangue/",
+   "publisher": "TechCrunch AI",
+   "sourceType": "news",
+   "sourceUrl": "https://techcrunch.com/category/artificial-intelligence/feed/",
+   "publishedAt": "2026-07-10T19:00:00.000Z",
+   "category": "Model Release",
+   "topics": [
+    "General AI"
+   ],
+   "entities": [
+    "GitHub"
+   ],
+   "importanceScore": 74,
+   "importance": "High",
+   "whyItMatters": "General AI 흐름을 보여주는 기사라서 경쟁사 포지셔닝과 로드맵 우선순위를 다시 보게 만든다.",
+   "watchlist": "GitHub의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  },
+  {
+   "id": "techcrunch-ai-12",
+   "title": "Elon Musk praises Mythos/Fable, promises not to &#8216;cut off&#8217; Anthropic",
+   "summary": "Should Anthropic trust Elon Musk to host its models? With about $40 billion in revenue at stake, Musk insists that the company can.",
+   "url": "https://techcrunch.com/2026/07/09/elon-musk-praises-mythos-fable-promises-not-to-cut-off-anthropic/",
+   "publisher": "TechCrunch AI",
+   "sourceType": "news",
+   "sourceUrl": "https://techcrunch.com/category/artificial-intelligence/feed/",
+   "publishedAt": "2026-07-09T21:57:42.000Z",
+   "category": "Model Release",
+   "topics": [
+    "Anthropic"
+   ],
+   "entities": [
+    "Anthropic"
+   ],
+   "importanceScore": 73,
+   "importance": "High",
+   "whyItMatters": "Anthropic 흐름을 보여주는 기사라서 경쟁사 포지셔닝과 로드맵 우선순위를 다시 보게 만든다.",
+   "watchlist": "Anthropic의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  },
+  {
+   "id": "openai-news-2",
+   "title": "GPT-5.6 is now the preferred model in Microsoft 365 Copilot",
+   "summary": "Learn how GPT-5.6 powers Microsoft 365 Copilot with stronger AI capabilities across Word, Excel, PowerPoint, Chat, and Cowork for faster, higher-quality work.",
+   "url": "https://openai.com/index/gpt-5-6-preferred-model-microsoft-365-copilot",
+   "publisher": "OpenAI News",
+   "sourceType": "official",
+   "sourceUrl": "https://openai.com/news/rss.xml",
+   "publishedAt": "2026-07-09T13:00:00.000Z",
+   "category": "Model Release",
+   "topics": [
+    "OpenAI"
+   ],
+   "entities": [
+    "Microsoft"
+   ],
+   "importanceScore": 73,
+   "importance": "High",
+   "whyItMatters": "OpenAI 흐름을 보여주는 기사라서 경쟁사 포지셔닝과 로드맵 우선순위를 다시 보게 만든다.",
+   "watchlist": "Microsoft의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  },
+  {
+   "id": "openai-news-7",
+   "title": "Separating signal from noise in coding evaluations",
+   "summary": "A new analysis from OpenAI reveals issues in SWE-Bench Pro, a popular coding benchmark, raising concerns about reliability and accuracy in evaluating AI models.",
+   "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations",
+   "publisher": "OpenAI News",
+   "sourceType": "official",
+   "sourceUrl": "https://openai.com/news/rss.xml",
+   "publishedAt": "2026-07-08T13:00:00.000Z",
+   "category": "Research & Safety",
+   "topics": [
+    "OpenAI",
+    "Coding",
+    "Research"
+   ],
+   "entities": [
+    "OpenAI"
+   ],
+   "importanceScore": 72,
+   "importance": "High",
+   "whyItMatters": "기술 성능 자체보다도 향후 제품 신뢰도와 엔터프라이즈 도입 명분에 영향을 줄 수 있는 신호다.",
+   "watchlist": "OpenAI의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  },
+  {
+   "id": "techcrunch-ai-6",
+   "title": "Hugging Face&#8217;s CEO on why companies are done renting their AI",
+   "summary": "Open source AI is booming, according to&#160;Hugging Face&#160;CEO&#160;Clem Delangue. The company has grown into something like a GitHub for AI in recent years, where AI builders can share and download open models and datasets, now used...",
+   "url": "https://techcrunch.com/2026/07/10/hugging-faces-ceo-on-why-companies-are-done-renting-their-ai/",
+   "publisher": "TechCrunch AI",
+   "sourceType": "news",
+   "sourceUrl": "https://techcrunch.com/category/artificial-intelligence/feed/",
+   "publishedAt": "2026-07-10T14:00:00.000Z",
+   "category": "Model Release",
+   "topics": [
+    "General AI"
+   ],
+   "entities": [
+    "GitHub"
+   ],
+   "importanceScore": 71,
+   "importance": "Medium",
+   "whyItMatters": "General AI 흐름을 보여주는 기사라서 경쟁사 포지셔닝과 로드맵 우선순위를 다시 보게 만든다.",
+   "watchlist": "GitHub의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  },
+  {
+   "id": "the-verge-ai-1",
+   "title": "The fight against AI data centers is just beginning",
+   "summary": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on the data center buildout, follow Emma Roth. The Stepback arrives in our subscribers' inboxes on Sunday at 8AM ET. Opt in for The...",
+   "url": "https://www.theverge.com/column/963346/ai-data-centers-fight",
+   "publisher": "The Verge AI",
+   "sourceType": "news",
+   "sourceUrl": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+   "publishedAt": "2026-07-12T12:00:00.000Z",
+   "category": "Market Pulse",
+   "topics": [
+    "General AI"
+   ],
+   "entities": [],
+   "importanceScore": 70,
+   "importance": "Medium",
+   "whyItMatters": "General AI 흐름을 보여주는 기사라서 경쟁사 포지셔닝과 로드맵 우선순위를 다시 보게 만든다.",
+   "watchlist": "General AI의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  },
+  {
+   "id": "openai-news-10",
+   "title": "MUFG aims to become AI-native with OpenAI",
+   "summary": "MUFG uses ChatGPT Enterprise to build an AI-native organization, improve workflows, and deliver new AI-powered financial services at scale.",
+   "url": "https://openai.com/index/mufg",
+   "publisher": "OpenAI News",
+   "sourceType": "official",
+   "sourceUrl": "https://openai.com/news/rss.xml",
+   "publishedAt": "2026-07-07T00:00:00.000Z",
+   "category": "Model Release",
+   "topics": [
+    "OpenAI",
+    "Enterprise"
+   ],
+   "entities": [
+    "OpenAI"
+   ],
+   "importanceScore": 70,
+   "importance": "Medium",
+   "whyItMatters": "OpenAI 흐름을 보여주는 기사라서 경쟁사 포지셔닝과 로드맵 우선순위를 다시 보게 만든다.",
+   "watchlist": "OpenAI의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  },
+  {
+   "id": "techcrunch-ai-3",
+   "title": "Apple sues OpenAI over alleged trade secret theft",
+   "summary": "Apple alleges the misconduct was directed by OpenAI's senior leadership, including a longtime former employee.",
+   "url": "https://techcrunch.com/2026/07/10/apple-sues-openai-over-alleged-trade-secret-theft/",
+   "publisher": "TechCrunch AI",
+   "sourceType": "news",
+   "sourceUrl": "https://techcrunch.com/category/artificial-intelligence/feed/",
+   "publishedAt": "2026-07-10T21:00:29.000Z",
+   "category": "Product Update",
+   "topics": [
+    "OpenAI"
+   ],
+   "entities": [
+    "OpenAI",
+    "Apple"
+   ],
+   "importanceScore": 69,
+   "importance": "Medium",
+   "whyItMatters": "OpenAI 흐름을 보여주는 기사라서 경쟁사 포지셔닝과 로드맵 우선순위를 다시 보게 만든다.",
+   "watchlist": "OpenAI의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  },
+  {
+   "id": "techcrunch-ai-7",
+   "title": "OpenAI says GPT 5.6 is the &#8216;preferred model&#8217; for Microsoft Copilot 365 amid breakup chatter",
+   "summary": "OpenAI's new family of models will continue to power Microsoft's suite of workplace and productivity apps.",
+   "url": "https://techcrunch.com/2026/07/09/openai-says-gpt-5-6-is-the-preferred-model-for-microsoft-copilot-amid-breakup-chatter/",
+   "publisher": "TechCrunch AI",
+   "sourceType": "news",
+   "sourceUrl": "https://techcrunch.com/category/artificial-intelligence/feed/",
+   "publishedAt": "2026-07-10T00:16:54.000Z",
+   "category": "Product Update",
+   "topics": [
+    "OpenAI"
+   ],
+   "entities": [
+    "OpenAI",
+    "Microsoft"
+   ],
+   "importanceScore": 69,
+   "importance": "Medium",
+   "whyItMatters": "OpenAI 흐름을 보여주는 기사라서 경쟁사 포지셔닝과 로드맵 우선순위를 다시 보게 만든다.",
+   "watchlist": "OpenAI의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  },
+  {
+   "id": "techcrunch-ai-9",
+   "title": "OpenAI launches its new family of models with GPT-5.6",
+   "summary": "OpenAI's latest family of models promises improvements across a range of areas, including cybersecurity.",
+   "url": "https://techcrunch.com/2026/07/09/openai-launches-its-new-family-of-models-with-gpt-5-6/",
+   "publisher": "TechCrunch AI",
+   "sourceType": "news",
+   "sourceUrl": "https://techcrunch.com/category/artificial-intelligence/feed/",
+   "publishedAt": "2026-07-09T22:24:24.000Z",
+   "category": "Product Update",
+   "topics": [
+    "OpenAI"
+   ],
+   "entities": [
+    "OpenAI"
+   ],
+   "importanceScore": 69,
+   "importance": "Medium",
+   "whyItMatters": "OpenAI 흐름을 보여주는 기사라서 경쟁사 포지셔닝과 로드맵 우선순위를 다시 보게 만든다.",
+   "watchlist": "OpenAI의 후속 발표, 가격 정책, 파트너십 확장 여부를 1주일 단위로 추적하는 게 좋다."
+  }
+ ]
+}
