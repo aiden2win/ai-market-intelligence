@@ -76,7 +76,7 @@ stateDiagram-v2
 ## 보안 경계
 
 - `/api/ingest` — `Authorization: Bearer INGEST_API_KEY`, 요청 크기 4MB 제한, 인스턴스 단위 rate limit, Zod 검증, 필드 경로만 반환(데이터 비노출).
-- `/api/cron/publish` — Vercel Cron의 `CRON_SECRET` 또는 수동 트리거용 `?key=INGEST_API_KEY`.
+- `/api/cron/publish` — Authorization 헤더로만 인증: Vercel Cron의 `Bearer CRON_SECRET` 또는 수동 트리거의 `Bearer INGEST_API_KEY` (키가 URL·로그에 남지 않도록 query 인증 미지원).
 - `/admin` + `/api/admin/*` — `ADMIN_PASSWORD` 검증 후 HMAC 서명 httpOnly 쿠키(12h), 로그인 시도 rate limit.
 - 클라이언트 번들에는 어떤 비밀값도 포함되지 않는다 (모든 키는 서버 전용 env).
 - 외부 기사 HTML은 렌더링하지 않는다 — 텍스트만 저장·표시(제어문자 제거), 원문은 링크로 연결.

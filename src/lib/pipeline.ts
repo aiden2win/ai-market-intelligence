@@ -262,32 +262,56 @@ export async function publishDue(options: { force?: boolean; now?: Date } = {}):
   }
 
   const publishedAt = new Date();
-  // 아이템 → 발행 (같은 batch 기준으로 브리핑과 목록이 일치)
-  await db
-    .update(newsItems)
-    .set({ status: "published", updatedAt: publishedAt })
-    .where(and(eq(newsItems.editionDate, edition.editionDate), inArray(newsItems.status, ["ready"])));
-  await db
-    .update(editions)
-    .set({ status: "published", publishedAt, updatedAt: publishedAt })
-    .where(and(eq(editions.editionDate, edition.editionDate), eq(editions.status, "ready")));
-
-  await db.insert(ingestRuns).values({
-    runId: `publish-${edition.editionDate}-${publishedAt.getTime()}`,
-    editionDate: edition.editionDate,
-    kind: "publish",
-    itemsReceived: 0,
-    scheduledPublishAt: edition.scheduledPublishAt,
-    publishedAt,
-    finishedAt: publishedAt,
-    status: "ok",
-    timings: {
-      scheduledPublishAt: edition.scheduledPublishAt?.toISOString?.() ?? "",
-      actualPublishedAt: publishedAt.toISOString(),
-    },
-  });
+  // 아이템·edition·실행기록을 하나의 원자적 단위로 전환 (부분 발행 방지)
+  await runAtomic(db, (x) => [
+    x
+      .update(newsItems)
+      .set({ status: "published", updatedAt: publishedAt })
+      .where(and(eq(newsItems.editionDate, edition.editionDate), inArray(newsItems.status, ["ready"]))),
+    x
+      .update(editions)
+      .set({ status: "published", publishedAt, updatedAt: publishedAt })
+      .where(and(eq(editions.editionDate, edition.editionDate), eq(editions.status, "ready"))),
+    x.insert(ingestRuns).values({
+      runId: `publish-${edition.editionDate}-${publishedAt.getTime()}`,
+      editionDate: edition.editionDate,
+      kind: "publish",
+      itemsReceived: 0,
+      scheduledPublishAt: edition.scheduledPublishAt,
+      publishedAt,
+      finishedAt: publishedAt,
+      status: "ok",
+      timings: {
+        scheduledPublishAt: edition.scheduledPublishAt?.toISOString?.() ?? "",
+        actualPublishedAt: publishedAt.toISOString(),
+      },
+    }),
+  ]);
 
   return { published: true, editionDate: edition.editionDate, reason: options.force ? "forced" : "scheduled", publishedAt: publishedAt.toISOString() };
+}
+
+/**
+ * 여러 쿼리를 원자적으로 실행.
+ * - neon-http 드라이버: 트랜잭션 미지원 → db.batch() (단일 요청, 암묵적 트랜잭션)
+ * - PGlite(개발/테스트): db.transaction()
+ * 쿼리는 지연 실행(thenable)이므로 build에서 await 없이 만들어 전달한다.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function runAtomic(db: any, build: (x: any) => any[]): Promise<void> {
+  if (typeof db.batch === "function") {
+    const queries = build(db);
+    await db.batch(queries as [unknown, ...unknown[]]);
+    return;
+  }
+  if (typeof db.transaction === "function") {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await db.transaction(async (tx: any) => {
+      for (const query of build(tx)) await query;
+    });
+    return;
+  }
+  throw new Error("database driver supports neither batch nor transaction");
 }
 
 /** SQL count 헬퍼 */

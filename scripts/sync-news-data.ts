@@ -54,7 +54,9 @@ async function main() {
 
   if (args["publish-if-due"]) {
     console.log("[sync] 발행 시각 경과 여부 확인 후 발행 트리거...");
-    const publishResponse = await fetch(`${target}/api/cron/publish?key=${encodeURIComponent(apiKey)}`);
+    const publishResponse = await fetch(`${target}/api/cron/publish`, {
+      headers: { authorization: `Bearer ${apiKey}` },
+    });
     const publishBody = await publishResponse.json().catch(() => ({}));
     console.log(`[sync] publish 응답 (${publishResponse.status}):`, JSON.stringify(publishBody));
   }

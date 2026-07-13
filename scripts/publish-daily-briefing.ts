@@ -17,8 +17,8 @@ async function main() {
   const target = requiredEnv("SYNC_TARGET_URL").replace(/\/$/, "");
   const apiKey = requiredEnv("INGEST_API_KEY");
 
-  const url = `${target}/api/cron/publish?key=${encodeURIComponent(apiKey)}${force ? "&force=1" : ""}`;
-  const response = await fetch(url);
+  const url = `${target}/api/cron/publish${force ? "?force=1" : ""}`;
+  const response = await fetch(url, { headers: { authorization: `Bearer ${apiKey}` } });
   const body = await response.json().catch(() => ({}));
   console.log(`[publish] HTTP ${response.status}:`, JSON.stringify(body, null, 2));
   if (!response.ok) process.exit(1);

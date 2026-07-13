@@ -92,13 +92,19 @@ export async function listPublishedNews(filter: NewsFilter = {}): Promise<NewsIt
         ? [desc(newsItems.sourceReliability), desc(newsItems.importanceScore)]
         : [desc(newsItems.publishedAt), desc(newsItems.importanceScore)];
 
+  // 호출자가 검증하지 않았어도 NaN·음수가 SQL까지 가지 않도록 이중 방어
+  const rawLimit = filter.limit ?? 60;
+  const limit = Number.isFinite(rawLimit) ? Math.min(200, Math.max(1, Math.trunc(rawLimit))) : 60;
+  const rawOffset = filter.offset ?? 0;
+  const offset = Number.isFinite(rawOffset) ? Math.max(0, Math.trunc(rawOffset)) : 0;
+
   return db
     .select()
     .from(newsItems)
     .where(and(...conditions))
     .orderBy(...orderBy)
-    .limit(Math.min(filter.limit ?? 60, 200))
-    .offset(filter.offset ?? 0);
+    .limit(limit)
+    .offset(offset);
 }
 
 export async function getNewsById(id: number): Promise<NewsItemRow | null> {
@@ -186,9 +192,25 @@ export async function listAllEditions(limit = 30): Promise<EditionRow[]> {
   return db.select().from(editions).orderBy(desc(editions.editionDate)).limit(limit);
 }
 
-export async function setItemStatus(id: number, status: "published" | "rejected"): Promise<void> {
+export async function rejectItem(id: number): Promise<void> {
   const db = await getDb();
-  await db.update(newsItems).set({ status, updatedAt: new Date() }).where(eq(newsItems.id, id));
+  await db.update(newsItems).set({ status: "rejected", updatedAt: new Date() }).where(eq(newsItems.id, id));
+}
+
+/**
+ * 비공개 처리된 뉴스 복구.
+ * 원자적 일일 발행 원칙을 지키기 위해 edition이 발행된 경우에만 published로,
+ * 발행 전이면 ready로 되돌린다 (발행 전 아이템이 단독 공개되는 것을 방지).
+ */
+export async function restoreItem(id: number): Promise<"published" | "ready" | null> {
+  const db = await getDb();
+  const rows = await db.select().from(newsItems).where(eq(newsItems.id, id)).limit(1);
+  const item = rows[0];
+  if (!item || item.status !== "rejected") return null;
+  const edition = await getEditionByDate(item.editionDate);
+  const target = edition?.status === "published" ? "published" : "ready";
+  await db.update(newsItems).set({ status: target, updatedAt: new Date() }).where(eq(newsItems.id, id));
+  return target;
 }
 
 export async function listEditionItemsAdmin(editionDate: string): Promise<NewsItemRow[]> {

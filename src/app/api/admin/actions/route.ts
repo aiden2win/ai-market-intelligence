@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { isAdminRequest } from "@/lib/adminAuth";
 import { publishDue } from "@/lib/pipeline";
-import { setItemStatus } from "@/db/queries";
+import { rejectItem, restoreItem } from "@/db/queries";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -37,12 +37,16 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ ok: true, result });
       }
       case "reject_item": {
-        await setItemStatus(parsed.data.itemId, "rejected");
+        await rejectItem(parsed.data.itemId);
         return NextResponse.json({ ok: true });
       }
       case "restore_item": {
-        await setItemStatus(parsed.data.itemId, "published");
-        return NextResponse.json({ ok: true });
+        // edition 발행 여부에 따라 published 또는 ready로 복구 (원자적 발행 원칙 유지)
+        const restoredTo = await restoreItem(parsed.data.itemId);
+        if (!restoredTo) {
+          return NextResponse.json({ ok: false, error: "item_not_restorable" }, { status: 409 });
+        }
+        return NextResponse.json({ ok: true, restoredTo });
       }
     }
   } catch (error) {
